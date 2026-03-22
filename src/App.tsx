@@ -7,9 +7,11 @@ import { RecordingToolbar } from './components/RecordingToolbar';
 import { SettingsModal } from './components/SettingsModal';
 import { CopyFeedback } from './components/CopyFeedback';
 import { UnsupportedBrowser } from './components/UnsupportedBrowser';
+import TestSTT from './test-stt';
 
 function App() {
   const [showSettings, setShowSettings] = useState(false);
+  const [showTest, setShowTest] = useState(false);
   const { isSupported, hasUserInitiatedRecording } = useRecordingStore();
   
   // Initialize speech recognition
@@ -27,8 +29,30 @@ function App() {
     }
   }, [isSupported, hasUserInitiatedRecording, startListening]);
 
+  if (showTest) {
+    return (
+      <div>
+        <div style={{ padding: '10px', borderBottom: '1px solid #ccc' }}>
+          <button onClick={() => setShowTest(false)}>
+            ← Back to App
+          </button>
+        </div>
+        <TestSTT />
+      </div>
+    );
+  }
+
   if (!isSupported) {
-    return <UnsupportedBrowser />;
+    return (
+      <div>
+        <div style={{ padding: '10px', borderBottom: '1px solid #ccc' }}>
+          <button onClick={() => setShowTest(true)}>
+            Test STT Provider
+          </button>
+        </div>
+        <UnsupportedBrowser />
+      </div>
+    );
   }
 
   return (
@@ -36,7 +60,11 @@ function App() {
       <CopyFeedback />
       
       <AppHeader onSettingsClick={() => setShowSettings(true)} />
-
+      <div style={{ padding: '10px', borderBottom: '1px solid #ccc' }}>
+        <button onClick={() => setShowTest(true)}>
+          Test STT Provider
+        </button>
+      </div>
       <div className="relative z-10 h-[calc(100vh-80px)] max-w-6xl mx-auto p-4 flex flex-col overflow-hidden">
         <CaptionDisplay />
         <RecordingToolbar />

@@ -13,10 +13,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
     fontSize, 
     autoScroll, 
     showTimestamps,
+    sttProvider,
+    deepgramApiKey,
     setLanguage,
     setFontSize,
     setAutoScroll,
-    setShowTimestamps
+    setShowTimestamps,
+    setSttProvider,
+    setDeepgramApiKey
   } = useSettingsStore();
 
   if (!isOpen) return null;
@@ -48,6 +52,62 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
         </div>
 
         <div className="space-y-6">
+          {/* STT Provider Selection */}
+          <div>
+            <label className="block text-sm font-medium text-white/80 mb-2">
+              Speech Recognition Provider
+            </label>
+            <div className="flex space-x-2">
+              <button
+                onClick={() => setSttProvider('browser')}
+                className={`flex-1 py-2 px-3 rounded-lg transition-all duration-200 ${
+                  sttProvider === 'browser'
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-white/10 text-white/80 hover:bg-white/20'
+                }`}
+              >
+                Browser
+              </button>
+              <button
+                onClick={() => setSttProvider('deepgram')}
+                className={`flex-1 py-2 px-3 rounded-lg transition-all duration-200 ${
+                  sttProvider === 'deepgram'
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-white/10 text-white/80 hover:bg-white/20'
+                }`}
+              >
+                Deepgram
+              </button>
+            </div>
+          </div>
+
+          {/* Deepgram API Key (only show when Deepgram is selected) */}
+          {sttProvider === 'deepgram' && (
+            <div>
+              <label className="block text-sm font-medium text-white/80 mb-2">
+                Deepgram API Key
+              </label>
+              <input
+                type="password"
+                value={deepgramApiKey}
+                onChange={(e) => setDeepgramApiKey(e.target.value)}
+                placeholder="Enter your Deepgram API key"
+                className="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-white/50 focus:outline-none focus:border-blue-400 transition-colors duration-200"
+              />
+              <p className="text-xs text-white/60 mt-1">
+                Get your API key from{' '}
+                <a 
+                  href="https://console.deepgram.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-blue-400 hover:text-blue-300 underline"
+                >
+                  Deepgram Console
+                </a>
+              </p>
+            </div>
+          )}
+
           {/* Language Selection */}
           <div>
             <label className="block text-sm font-medium text-white/80 mb-2">
