@@ -2,20 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .animate-fade-in-up {
-    animation: fadeInUp 0.5s ease-out forwards;
-  }
-  
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+:root {
+  color-scheme: dark;
+  /* Space-separated RGB channels so Tailwind opacity modifiers work. */
+  --background: 12 13 15;
+  --surface: 24 25 28;
+  --foreground: 244 244 245;
+  --muted: 161 161 170;
+  --border: 42 44 49;
+  --accent: 37 99 235;
+  --danger: 220 38 38;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
   }
 }
 
@@ -25,17 +26,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgb(var(--border));
   border-radius: 6px;
+  border: 3px solid rgb(var(--background));
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgb(var(--muted) / 0.6);
 }
 
 /* Smooth scrolling */
@@ -45,12 +46,12 @@ html {
 
 /* Selection styling */
 ::selection {
-  background: rgba(59, 130, 246, 0.5);
-  color: white;
+  background: rgb(var(--foreground) / 0.25);
+  color: rgb(var(--foreground));
 }
 
 /* Focus styles */
-button:focus-visible {
-  outline: 2px solid rgba(59, 130, 246, 0.8);
+:focus-visible {
+  outline: 2px solid rgb(var(--foreground) / 0.7);
   outline-offset: 2px;
 }

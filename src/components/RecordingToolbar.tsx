@@ -1,64 +1,62 @@
-import React from 'react';
-import { Mic, MicOff } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Mic, Square } from 'lucide-react';
 import { useRecordingStore } from '../stores/recordingStore';
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition';
 
+const formatElapsed = (seconds: number) => {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+};
+
 export const RecordingToolbar: React.FC = () => {
-  const { isListening, isRestarting, hasUserInitiatedRecording } = useRecordingStore();
+  const { isListening, isRestarting } = useRecordingStore();
   const { startListening, stopListening } = useSpeechRecognition();
+  const isActive = isListening || isRestarting;
+
+  // Elapsed time of the current recording. Browser recognition restarts itself
+  // (isRestarting) without ending the session, so only a full stop resets it.
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    if (!isActive) {
+      setElapsed(0);
+      return;
+    }
+    const startedAt = Date.now();
+    const timer = setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [isActive]);
 
   const handleToggleRecording = () => {
-    if (isListening || isRestarting) {
+    if (isActive) {
       stopListening();
     } else {
       startListening();
     }
   };
 
-  const getStatusText = () => {
-    if (!hasUserInitiatedRecording) {
-      return 'Press record to start captioning';
-    }
-    if (isRestarting) {
-      return 'Restarting recording...';
-    }
-    if (isListening) {
-      return 'Recording...';
-    }
-    return 'Click to start';
-  };
-
   return (
-    <div className="flex-shrink-0 flex items-center justify-center space-x-6 pb-4">
+    <div className="flex-shrink-0 flex items-center gap-4 py-4 border-t border-border">
       <button
         onClick={handleToggleRecording}
-        className={`relative p-6 rounded-full transition-all duration-300 transform hover:scale-105 ${
-          (isListening || isRestarting)
-            ? 'bg-red-500 hover:bg-red-600 shadow-lg shadow-red-500/50'
-            : 'bg-blue-500 hover:bg-blue-600 shadow-lg shadow-blue-500/50'
+        className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium text-white transition-colors ${
+          isActive ? 'bg-danger hover:bg-danger/90' : 'bg-accent hover:bg-accent/90'
         }`}
       >
-        {(isListening || isRestarting) ? (
-          <MicOff className="w-8 h-8 text-white" />
-        ) : (
-          <Mic className="w-8 h-8 text-white" />
-        )}
+        {isActive ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+        {isActive ? 'Stop' : 'Record'}
       </button>
-      
-      <div className="text-center">
-        <p className="text-white/60 text-lg font-medium">
-          {getStatusText()}
+
+      {isActive && (
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <span
+            className={`w-2 h-2 rounded-full ${isRestarting ? 'bg-yellow-400' : 'bg-danger'}`}
+            aria-hidden="true"
+          />
+          <span>{isRestarting ? 'Restarting' : 'Recording'}</span>
+          <span className="font-mono tabular-nums">{formatElapsed(elapsed)}</span>
         </p>
-        {(isListening || isRestarting) && (
-          <div className="flex items-center justify-center space-x-1 mt-3 h-8">
-            <div className={`w-1.5 h-6 rounded-full opacity-60 ${isRestarting ? 'bg-yellow-400' : 'bg-red-400'}`}></div>
-            <div className={`w-1.5 h-8 rounded-full opacity-80 ${isRestarting ? 'bg-yellow-400' : 'bg-red-400'}`}></div>
-            <div className={`w-1.5 h-4 rounded-full opacity-60 ${isRestarting ? 'bg-yellow-400' : 'bg-red-400'}`}></div>
-            <div className={`w-1.5 h-7 rounded-full opacity-70 ${isRestarting ? 'bg-yellow-400' : 'bg-red-400'}`}></div>
-            <div className={`w-1.5 h-5 rounded-full opacity-60 ${isRestarting ? 'bg-yellow-400' : 'bg-red-400'}`}></div>
-          </div>
-        )}
-      </div>
+      )}
     </div>
   );
 };
