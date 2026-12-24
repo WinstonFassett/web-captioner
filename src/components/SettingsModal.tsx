@@ -39,7 +39,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
       <div className="bg-background rounded-md p-6 max-w-md w-full border border-border">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-semibold text-foreground">Settings</h2>
@@ -62,8 +62,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 onClick={() => setSttProvider('browser')}
                 className={`flex-1 py-2 px-3 rounded-md border transition-colors ${
                   sttProvider === 'browser'
-                    ? 'bg-accent border-accent text-white'
-                    : 'border-border text-muted hover:text-foreground hover:bg-surface'
+                    ? 'bg-accent border-accent text-on-accent'
+                    : 'border-border-strong text-muted hover:text-foreground hover:bg-surface'
                 }`}
               >
                 Browser
@@ -72,8 +72,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 onClick={() => setSttProvider('deepgram')}
                 className={`flex-1 py-2 px-3 rounded-md border transition-colors ${
                   sttProvider === 'deepgram'
-                    ? 'bg-accent border-accent text-white'
-                    : 'border-border text-muted hover:text-foreground hover:bg-surface'
+                    ? 'bg-accent border-accent text-on-accent'
+                    : 'border-border-strong text-muted hover:text-foreground hover:bg-surface'
                 }`}
               >
                 Deepgram
@@ -92,7 +92,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 value={deepgramApiKey}
                 onChange={(e) => setDeepgramApiKey(e.target.value)}
                 placeholder="Enter your Deepgram API key"
-                className="w-full bg-surface border border-border rounded-md p-3 text-foreground placeholder:text-muted focus:outline-none focus:border-foreground/50 transition-colors"
+                className="w-full bg-surface border border-border-strong rounded-md p-3 text-foreground placeholder:text-muted focus:outline-none focus:border-foreground transition-colors"
               />
               <p className="text-xs text-muted mt-1">
                 Get your API key from{' '}
@@ -116,7 +116,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full bg-surface border border-border rounded-md p-3 text-foreground focus:outline-none focus:border-foreground/50 transition-colors"
+              className="w-full bg-surface border border-border-strong rounded-md p-3 text-foreground focus:outline-none focus:border-foreground transition-colors"
             >
               {languages.map((lang) => (
                 <option key={lang.code} value={lang.code} className="bg-surface">
@@ -138,8 +138,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   onClick={() => setFontSize(size)}
                   className={`flex-1 py-2 px-3 rounded-md border transition-colors capitalize ${
                     fontSize === size
-                      ? 'bg-accent border-accent text-white'
-                      : 'border-border text-muted hover:text-foreground hover:bg-surface'
+                      ? 'bg-accent border-accent text-on-accent'
+                      : 'border-border-strong text-muted hover:text-foreground hover:bg-surface'
                   }`}
                 >
                   {size}
@@ -156,12 +156,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             <button
               onClick={() => setAutoScroll(!autoScroll)}
               className={`relative w-12 h-6 rounded-full transition-colors ${
-                autoScroll ? 'bg-accent' : 'bg-border'
+                autoScroll ? 'bg-accent' : 'bg-border-strong'
               }`}
             >
               <div
-                className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-transform ${
-                  autoScroll ? 'translate-x-7' : 'translate-x-1'
+                className={`absolute top-1 w-4 h-4 rounded-full transition-transform ${
+                  autoScroll ? 'bg-on-accent translate-x-7' : 'bg-foreground translate-x-1'
                 }`}
               />
             </button>
@@ -175,12 +175,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             <button
               onClick={() => setShowTimestamps(!showTimestamps)}
               className={`relative w-12 h-6 rounded-full transition-colors ${
-                showTimestamps ? 'bg-accent' : 'bg-border'
+                showTimestamps ? 'bg-accent' : 'bg-border-strong'
               }`}
             >
               <div
-                className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-transform ${
-                  showTimestamps ? 'translate-x-7' : 'translate-x-1'
+                className={`absolute top-1 w-4 h-4 rounded-full transition-transform ${
+                  showTimestamps ? 'bg-on-accent translate-x-7' : 'bg-foreground translate-x-1'
                 }`}
               />
             </button>

@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-// Semantic colors map to CSS variables in src/index.css. Values are placeholders
-// until the color thread decides; change them there, not in components.
+// Semantic colors map to CSS variables in src/index.css, the one place colors are
+// defined. Change values there, not here or in components.
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
@@ -13,8 +13,11 @@ export default {
         foreground: token('foreground'),
         muted: token('muted'),
         border: token('border'),
+        'border-strong': token('border-strong'),
         accent: token('accent'),
+        'on-accent': token('on-accent'),
         danger: token('danger'),
+        'on-danger': token('on-danger'),
       },
     },
   },

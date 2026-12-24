@@ -42,8 +42,8 @@ export const RecordingToolbar: React.FC<RecordingToolbarProps> = ({ onStart, onS
     <div className="flex-shrink-0 flex items-center gap-4 py-4 border-t border-border">
       <button
         onClick={handleToggleRecording}
-        className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium text-white transition-colors ${
-          isActive ? 'bg-danger hover:bg-danger/90' : 'bg-accent hover:bg-accent/90'
+        className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+          isActive ? 'bg-danger text-on-danger hover:bg-danger/90' : 'bg-accent text-on-accent hover:bg-accent/90'
         }`}
       >
         {isActive ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -53,7 +53,7 @@ export const RecordingToolbar: React.FC<RecordingToolbarProps> = ({ onStart, onS
       {isActive && (
         <p className="flex items-center gap-2 text-sm text-muted">
           <span
-            className={`w-2 h-2 rounded-full ${isRestarting ? 'bg-yellow-400' : 'bg-danger'}`}
+            className={`w-2 h-2 rounded-full ${isRestarting ? 'bg-muted' : 'bg-danger'}`}
             aria-hidden="true"
           />
           <span>{isRestarting ? 'Restarting' : 'Recording'}</span>

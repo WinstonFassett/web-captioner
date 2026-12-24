@@ -27,7 +27,7 @@ export const CaptionDisplay: React.FC = () => {
       scrollViewClassName="h-full"
       mode={autoScroll ? "bottom" : "top"}>
       {error && (
-        <div className="mb-6 p-4 border border-danger/50 rounded-md text-foreground flex items-center space-x-2">
+        <div className="mb-6 p-4 border border-danger rounded-md text-foreground flex items-center space-x-2">
           <AlertCircle className="w-5 h-5 text-danger flex-shrink-0" />
           <span>{error}</span>
         </div>

@@ -68,7 +68,7 @@ export default function TestSTT() {
       <div style={{ 
         marginTop: '20px', 
         padding: '10px', 
-        backgroundColor: '#f5f5f5', 
+        backgroundColor: 'rgb(var(--surface))', 
         maxHeight: '300px', 
         overflow: 'auto' 
       }}>

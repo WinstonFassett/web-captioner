@@ -123,20 +123,20 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
             value={editText}
             onChange={(e) => useCaptionStore.setState({ editText: e.target.value })}
             onKeyDown={handleKeyDown}
-            className={`w-full bg-surface border border-border rounded-md p-3 text-foreground ${getFontSizeClass()} font-light leading-relaxed tracking-wide resize-none focus:outline-none focus:border-foreground/50 transition-colors`}
+            className={`w-full bg-surface border border-border-strong rounded-md p-3 text-foreground ${getFontSizeClass()} font-light leading-relaxed tracking-wide resize-none focus:outline-none focus:border-foreground transition-colors`}
             rows={Math.max(2, Math.ceil(editText.length / 50))}
           />
           <div className="flex items-center space-x-2">
             <button
               onClick={saveEdit}
-              className="flex items-center space-x-1 px-3 py-1.5 bg-accent text-white hover:bg-accent/90 rounded-md transition-colors"
+              className="flex items-center space-x-1 px-3 py-1.5 bg-accent text-on-accent hover:bg-accent/90 rounded-md transition-colors"
             >
               <Check className="w-4 h-4" />
               <span className="text-sm">Save</span>
             </button>
             <button
               onClick={cancelEdit}
-              className="flex items-center space-x-1 px-3 py-1.5 border border-border text-muted hover:text-foreground hover:bg-surface rounded-md transition-colors"
+              className="flex items-center space-x-1 px-3 py-1.5 border border-border-strong text-muted hover:text-foreground hover:bg-surface rounded-md transition-colors"
             >
               <X className="w-4 h-4" />
               <span className="text-sm">Cancel</span>
