@@ -10,7 +10,10 @@ export const useStt = (
 ) => {
   const providerRef = useRef<SttProvider | null>(null);
   const onTranscriptRef = useRef(onTranscript);
-  const [isSupported, setIsSupported] = useState(false);
+  // Start true: provider.initialize() reports false when unsupported. Starting false
+  // made every hook instance push false into the store on mount, which swapped App to
+  // the unsupported screen and left it stuck there.
+  const [isSupported, setIsSupported] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isListening, setIsListening] = useState(false);
   const [isRestarting, setIsRestarting] = useState(false);
