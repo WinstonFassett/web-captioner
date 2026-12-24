@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Mic, Square } from 'lucide-react';
 import { useRecordingStore } from '../stores/recordingStore';
-import { useSpeechRecognition } from '../hooks/useSpeechRecognition';
 
 const formatElapsed = (seconds: number) => {
   const m = Math.floor(seconds / 60);
@@ -9,9 +8,13 @@ const formatElapsed = (seconds: number) => {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 };
 
-export const RecordingToolbar: React.FC = () => {
+interface RecordingToolbarProps {
+  onStart: () => void;
+  onStop: () => void;
+}
+
+export const RecordingToolbar: React.FC<RecordingToolbarProps> = ({ onStart, onStop }) => {
   const { isListening, isRestarting } = useRecordingStore();
-  const { startListening, stopListening } = useSpeechRecognition();
   const isActive = isListening || isRestarting;
 
   // Elapsed time of the current recording. Browser recognition restarts itself
@@ -29,9 +32,9 @@ export const RecordingToolbar: React.FC = () => {
 
   const handleToggleRecording = () => {
     if (isActive) {
-      stopListening();
+      onStop();
     } else {
-      startListening();
+      onStart();
     }
   };
 

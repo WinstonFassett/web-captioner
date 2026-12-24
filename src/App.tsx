@@ -12,8 +12,9 @@ function App() {
   const [showSettings, setShowSettings] = useState(false);
   const { isSupported, hasUserInitiatedRecording } = useRecordingStore();
   
-  // Initialize speech recognition
-  const { startListening } = useSpeechRecognition();
+  // The one speech recognition instance. The toolbar gets start/stop as props, so
+  // Stop reaches the same provider that auto-start started.
+  const { startListening, stopListening } = useSpeechRecognition();
 
   // Auto-start recording if user had it enabled previously
   useEffect(() => {
@@ -38,7 +39,7 @@ function App() {
       <AppHeader onSettingsClick={() => setShowSettings(true)} />
       <main className="flex-1 min-h-0 w-full max-w-6xl mx-auto px-4 flex flex-col">
         <CaptionDisplay />
-        <RecordingToolbar />
+        <RecordingToolbar onStart={startListening} onStop={stopListening} />
       </main>
 
       <SettingsModal 
