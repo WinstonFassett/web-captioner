@@ -35,13 +35,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 max-w-md w-full border border-white/20">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
+      <div className="bg-background rounded-md p-6 max-w-md w-full border border-border">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-white">Settings</h2>
+          <h2 className="text-lg font-semibold text-foreground">Settings</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-all duration-200"
+            className="p-2 rounded-md border border-transparent text-muted hover:text-foreground hover:bg-surface hover:border-border transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -50,16 +50,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
         <div className="space-y-6">
           {/* Language Selection */}
           <div>
-            <label className="block text-sm font-medium text-white/80 mb-2">
+            <label className="block text-sm font-medium text-muted mb-2">
               Language
             </label>
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white focus:outline-none focus:border-blue-400 transition-colors duration-200"
+              className="w-full bg-surface border border-border-strong rounded-md p-3 text-foreground focus:outline-none focus:border-foreground transition-colors"
             >
               {languages.map((lang) => (
-                <option key={lang.code} value={lang.code} className="bg-gray-800">
+                <option key={lang.code} value={lang.code} className="bg-surface">
                   {lang.name}
                 </option>
               ))}
@@ -68,7 +68,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
           {/* Font Size */}
           <div>
-            <label className="block text-sm font-medium text-white/80 mb-2">
+            <label className="block text-sm font-medium text-muted mb-2">
               Font Size
             </label>
             <div className="flex space-x-2">
@@ -76,10 +76,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 <button
                   key={size}
                   onClick={() => setFontSize(size)}
-                  className={`flex-1 py-2 px-3 rounded-lg transition-all duration-200 capitalize ${
+                  className={`flex-1 py-2 px-3 rounded-md border transition-colors capitalize ${
                     fontSize === size
-                      ? 'bg-blue-500 text-white'
-                      : 'bg-white/10 text-white/80 hover:bg-white/20'
+                      ? 'bg-accent border-accent text-on-accent'
+                      : 'border-border-strong text-muted hover:text-foreground hover:bg-surface'
                   }`}
                 >
                   {size}
@@ -90,18 +90,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
           {/* Auto Scroll */}
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-white/80">
+            <label className="text-sm font-medium text-muted">
               Auto Scroll
             </label>
             <button
               onClick={() => setAutoScroll(!autoScroll)}
-              className={`relative w-12 h-6 rounded-full transition-colors duration-200 ${
-                autoScroll ? 'bg-blue-500' : 'bg-white/20'
+              className={`relative w-12 h-6 rounded-full transition-colors ${
+                autoScroll ? 'bg-accent' : 'bg-border-strong'
               }`}
             >
               <div
-                className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-transform duration-200 ${
-                  autoScroll ? 'translate-x-7' : 'translate-x-1'
+                className={`absolute top-1 w-4 h-4 rounded-full transition-transform ${
+                  autoScroll ? 'bg-on-accent translate-x-7' : 'bg-foreground translate-x-1'
                 }`}
               />
             </button>
@@ -109,18 +109,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
           {/* Show Timestamps */}
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-white/80">
+            <label className="text-sm font-medium text-muted">
               Show Timestamps
             </label>
             <button
               onClick={() => setShowTimestamps(!showTimestamps)}
-              className={`relative w-12 h-6 rounded-full transition-colors duration-200 ${
-                showTimestamps ? 'bg-blue-500' : 'bg-white/20'
+              className={`relative w-12 h-6 rounded-full transition-colors ${
+                showTimestamps ? 'bg-accent' : 'bg-border-strong'
               }`}
             >
               <div
-                className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-transform duration-200 ${
-                  showTimestamps ? 'translate-x-7' : 'translate-x-1'
+                className={`absolute top-1 w-4 h-4 rounded-full transition-transform ${
+                  showTimestamps ? 'bg-on-accent translate-x-7' : 'bg-foreground translate-x-1'
                 }`}
               />
             </button>
