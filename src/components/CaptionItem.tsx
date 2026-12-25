@@ -62,25 +62,27 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
     }
   };
 
+  const actionButton =
+    'p-2 rounded-md border border-transparent text-muted transition-colors hover:text-foreground hover:bg-surface hover:border-border';
+
   return (
     <div
-      className="group animate-fade-in-up hover:bg-white/5 rounded-xl p-4 transition-all duration-200"
-      style={{ animationDelay: `${index * 0.05}s` }}
+      className="group py-4 border-b border-border last:border-b-0"
     >
       <div className="flex items-start justify-between mb-2">
         <div className="flex-1">
           {showTimestamps && (
-            <span className="text-sm text-white/40 font-mono">
+            <span className="text-sm text-muted font-mono">
               {caption.timestamp.toLocaleTimeString()}
             </span>
           )}
         </div>
         
         {/* Action buttons */}
-        <div className="flex items-center space-x-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+        <div className="flex items-center space-x-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
           <button
             onClick={handleCopy}
-            className="p-2 rounded-lg bg-white/10 text-white/60 hover:text-white hover:bg-white/20 transition-all duration-200"
+            className={`${actionButton}`}
             title="Copy text"
           >
             <Copy className="w-4 h-4" />
@@ -88,7 +90,7 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
           
           <button
             onClick={() => startEditing(caption)}
-            className="p-2 rounded-lg bg-white/10 text-white/60 hover:text-white hover:bg-white/20 transition-all duration-200"
+            className={`${actionButton}`}
             title="Edit text"
           >
             <Edit3 className="w-4 h-4" />
@@ -97,7 +99,7 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
           {index < totalCaptions - 1 && (
             <button
               onClick={() => squashWithNext(index)}
-              className="p-2 rounded-lg bg-blue-500/20 text-blue-400 hover:text-blue-300 hover:bg-blue-500/30 transition-all duration-200"
+              className={`${actionButton}`}
               title="Merge with next"
             >
               <ArrowDown className="w-4 h-4" />
@@ -106,7 +108,7 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
           
           <button
             onClick={() => deleteCaption(caption.id)}
-            className="p-2 rounded-lg bg-red-500/20 text-red-400 hover:text-red-300 hover:bg-red-500/30 transition-all duration-200"
+            className={`${actionButton} hover:!text-danger`}
             title="Delete"
           >
             <Trash2 className="w-4 h-4" />
@@ -121,20 +123,20 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
             value={editText}
             onChange={(e) => useCaptionStore.setState({ editText: e.target.value })}
             onKeyDown={handleKeyDown}
-            className={`w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white ${getFontSizeClass()} font-light leading-relaxed tracking-wide resize-none focus:outline-none focus:border-blue-400 transition-colors duration-200`}
+            className={`w-full bg-surface border border-border-strong rounded-md p-3 text-foreground ${getFontSizeClass()} font-light leading-relaxed tracking-wide resize-none focus:outline-none focus:border-foreground transition-colors`}
             rows={Math.max(2, Math.ceil(editText.length / 50))}
           />
           <div className="flex items-center space-x-2">
             <button
               onClick={saveEdit}
-              className="flex items-center space-x-1 px-3 py-1.5 bg-green-500/20 text-green-400 hover:bg-green-500/30 rounded-lg transition-all duration-200"
+              className="flex items-center space-x-1 px-3 py-1.5 bg-accent text-on-accent hover:bg-accent/90 rounded-md transition-colors"
             >
               <Check className="w-4 h-4" />
               <span className="text-sm">Save</span>
             </button>
             <button
               onClick={cancelEdit}
-              className="flex items-center space-x-1 px-3 py-1.5 bg-gray-500/20 text-gray-400 hover:bg-gray-500/30 rounded-lg transition-all duration-200"
+              className="flex items-center space-x-1 px-3 py-1.5 border border-border-strong text-muted hover:text-foreground hover:bg-surface rounded-md transition-colors"
             >
               <X className="w-4 h-4" />
               <span className="text-sm">Cancel</span>
@@ -143,7 +145,7 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
         </div>
       ) : (
         <p 
-          className={`text-white ${getFontSizeClass()} font-light leading-relaxed tracking-wide cursor-pointer`}
+          className={`text-foreground ${getFontSizeClass()} font-light leading-relaxed tracking-wide cursor-pointer`}
           onClick={() => startEditing(caption)}
         >
           {caption.text}
