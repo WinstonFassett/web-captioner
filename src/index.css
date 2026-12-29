@@ -2,20 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .animate-fade-in-up {
-    animation: fadeInUp 0.5s ease-out forwards;
+:root {
+  color-scheme: light;
+  /* The only place colors are defined. Space-separated RGB channels so Tailwind
+     opacity modifiers work. One blue-teal accent (hue ~196) is used in both
+     themes; every neutral is tinted toward that hue (hue 195-200, low
+     saturation) instead of pure grey. Coral stays reserved for Stop, the
+     recording dot and errors. Light is the default; dark follows
+     prefers-color-scheme. The same values are repeated, because HTML and SVG
+     cannot read these variables, in index.html (theme-color, = --background)
+     and public/favicon.svg.
+     Contrast (WCAG), light / dark:
+       foreground on background      16.5 / 16.8   (need 4.5)
+       muted on background            6.2 /  8.7   (need 4.5)
+       accent text on background      5.3 /  9.6   (need 4.5)
+       on-accent on accent            5.7 /  9.5   (need 4.5)
+       on-danger on danger            5.0 /  6.2   (need 4.5)
+       danger on background           3.3 /  6.2   (need 3)
+       accent on background (focus)   5.3 /  9.6   (need 3)
+       border-strong on background    3.7 /  4.0   (need 3)
+       toggle knob on off track       4.0 /  3.9   (need 3) */
+  --background: 243 248 250;    /* #f3f8fa page, modal */
+  --surface: 255 255 255;       /* #ffffff inputs, copy toast, hover fill */
+  --foreground: 14 26 32;       /* #0e1a20 captions and primary text */
+  --muted: 74 96 107;           /* #4a606b labels, status */
+  --border: 211 224 230;        /* #d3e0e6 hairline dividers */
+  --border-strong: 106 131 143; /* #6a838f edges of controls, off toggle track */
+  --accent: 31 111 139;         /* #1f6f8b Record, timestamps, selected options, focus ring, on toggle */
+  --on-accent: 255 255 255;     /* #ffffff label or knob on --accent */
+  --danger: 240 82 63;          /* #f0523f Stop button, recording dot, errors, delete */
+  --on-danger: 14 26 32;        /* #0e1a20 label on --danger */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: 10 18 22;       /* #0a1216 */
+    --surface: 17 28 33;          /* #111c21 */
+    --foreground: 234 243 246;    /* #eaf3f6 */
+    --muted: 157 179 188;         /* #9db3bc */
+    --border: 31 49 58;           /* #1f313a */
+    --border-strong: 93 119 130;  /* #5d7782 */
+    --accent: 127 195 217;        /* #7fc3d9 */
+    --on-accent: 6 21 26;         /* #06151a */
+    --danger: 255 92 77;          /* #ff5c4d */
+    --on-danger: 10 18 22;        /* #0a1216 */
   }
-  
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
   }
 }
 
@@ -25,17 +62,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgb(var(--border-strong));
   border-radius: 6px;
+  border: 3px solid rgb(var(--background));
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgb(var(--muted) / 0.6);
 }
 
 /* Smooth scrolling */
@@ -45,12 +82,12 @@ html {
 
 /* Selection styling */
 ::selection {
-  background: rgba(59, 130, 246, 0.5);
-  color: white;
+  background: rgb(var(--accent) / 0.3);
+  color: rgb(var(--foreground));
 }
 
 /* Focus styles */
-button:focus-visible {
-  outline: 2px solid rgba(59, 130, 246, 0.8);
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 2px;
 }

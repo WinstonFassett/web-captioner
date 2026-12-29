@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mic, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import ScrollToBottom from 'react-scroll-to-bottom';
 import { useCaptionStore } from '../stores/captionStore';
 import { useRecordingStore } from '../stores/recordingStore';
@@ -22,27 +22,24 @@ export const CaptionDisplay: React.FC = () => {
 
   return (
     <ScrollToBottom 
-      className="flex-1 bg-white/5 backdrop-blur-lg rounded-2xl p-6 mb-4 overflow-x-hidden" 
+      className="flex-1 min-h-0 py-4 overflow-x-hidden" 
       followButtonClassName="hidden"
       scrollViewClassName="h-full"
       mode={autoScroll ? "bottom" : "top"}>
       {error && (
-        <div className="mb-6 p-4 bg-red-500/20 border border-red-500/30 rounded-xl text-red-300 flex items-center space-x-2">
-          <AlertCircle className="w-5 h-5" />
+        <div className="mb-6 p-4 border border-danger rounded-md text-foreground flex items-center space-x-2">
+          <AlertCircle className="w-5 h-5 text-danger flex-shrink-0" />
           <span>{error}</span>
         </div>
       )}
       
       {captions.length === 0 && !currentCaption && (
-        <div className="text-center py-12 text-white/40">
-          <Mic className="w-20 h-20 mx-auto mb-6" />
-          <p className="text-2xl font-light">
-            {!hasUserInitiatedRecording 
-              ? 'Press record to start captioning' 
-              : 'Start speaking to see live captions'
-            }
-          </p>
-        </div>
+        <p className="py-4 text-2xl font-light text-muted">
+          {!hasUserInitiatedRecording 
+            ? 'Press record to start captioning' 
+            : 'Start speaking to see live captions'
+          }
+        </p>
       )}
 
       <div className={getFontSizeClass()}>
