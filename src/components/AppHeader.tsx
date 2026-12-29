@@ -32,7 +32,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ onSettingsClick }) => {
   return (
     <header className="flex-shrink-0 bg-background border-b border-border">
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-        <h1 className="text-base font-semibold text-foreground">Live Captioner</h1>
+        <h1 className="text-base font-semibold text-accent">Live Captioner</h1>
         
         <div className="flex items-center space-x-1">
           <button

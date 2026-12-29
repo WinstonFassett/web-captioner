@@ -56,7 +56,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full bg-surface border border-border-strong rounded-md p-3 text-foreground focus:outline-none focus:border-foreground transition-colors"
+              className="w-full bg-surface border border-border-strong rounded-md p-3 text-foreground focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
             >
               {languages.map((lang) => (
                 <option key={lang.code} value={lang.code} className="bg-surface">
@@ -100,8 +100,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
               }`}
             >
               <div
-                className={`absolute top-1 w-4 h-4 rounded-full transition-transform ${
-                  autoScroll ? 'bg-on-accent translate-x-7' : 'bg-foreground translate-x-1'
+                className={`absolute top-1 w-4 h-4 rounded-full bg-on-accent transition-transform ${
+                  autoScroll ? 'translate-x-7' : 'translate-x-1'
                 }`}
               />
             </button>
@@ -119,8 +119,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
               }`}
             >
               <div
-                className={`absolute top-1 w-4 h-4 rounded-full transition-transform ${
-                  showTimestamps ? 'bg-on-accent translate-x-7' : 'bg-foreground translate-x-1'
+                className={`absolute top-1 w-4 h-4 rounded-full bg-on-accent transition-transform ${
+                  showTimestamps ? 'translate-x-7' : 'translate-x-1'
                 }`}
               />
             </button>

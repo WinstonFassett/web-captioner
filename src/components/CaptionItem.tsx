@@ -72,7 +72,7 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
       <div className="flex items-start justify-between mb-2">
         <div className="flex-1">
           {showTimestamps && (
-            <span className="text-sm text-muted font-mono">
+            <span className="text-sm text-accent font-mono">
               {caption.timestamp.toLocaleTimeString()}
             </span>
           )}
@@ -123,7 +123,7 @@ export const CaptionItem: React.FC<CaptionItemProps> = ({ caption, index, totalC
             value={editText}
             onChange={(e) => useCaptionStore.setState({ editText: e.target.value })}
             onKeyDown={handleKeyDown}
-            className={`w-full bg-surface border border-border-strong rounded-md p-3 text-foreground ${getFontSizeClass()} font-light leading-relaxed tracking-wide resize-none focus:outline-none focus:border-foreground transition-colors`}
+            className={`w-full bg-surface border border-border-strong rounded-md p-3 text-foreground ${getFontSizeClass()} font-light leading-relaxed tracking-wide resize-none focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors`}
             rows={Math.max(2, Math.ceil(editText.length / 50))}
           />
           <div className="flex items-center space-x-2">
